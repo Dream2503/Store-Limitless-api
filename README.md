@@ -106,7 +106,7 @@ from storelimitless import StoreLimitless
 StoreLimitless.initialize()
 ```
 
-The default registry URL is `https://cdn-storelimitless.vercel.app`. During initialization, the SDK requests `/api/current-upstream` from that registry to discover the currently registered Cloudflare Quick Tunnel URL. It then checks `/public/ready` directly on the tunnel and uses that tunnel as `StoreLimitless.API_URL` for login, directory operations, metadata, and chunked file uploads. The Vercel URL is therefore used only for the small tunnel-discovery request during normal operation, rather than proxying every API request. If tunnel discovery or direct readiness fails, the SDK falls back to the stable Vercel proxy; when that is also unavailable, it checks `http://127.0.0.1:8000` and can start the bundled executable.
+The default registry URL is `https://cdn.storelimitless.workers.dev`. During initialization, the SDK requests `/api/current-upstream` from that registry to discover the currently registered Cloudflare Quick Tunnel URL. It then checks `/public/ready` directly on the tunnel and uses that tunnel as `StoreLimitless.API_URL` for login, directory operations, metadata, and chunked file uploads. The Worker URL is used only for tunnel discovery during normal operation. The gateway does not proxy authenticated requests. If discovery or direct readiness fails and local fallback is enabled, the SDK checks `http://127.0.0.1:8000` and can start the bundled executable.
 
 ### Use an already-running local or remote server
 
@@ -281,6 +281,7 @@ A `File` object represents a stored remote file and exposes metadata including `
 | `file.public_link(download=False)` | Create a legacy signed public stream/download URL. |
 | `file.public_share_id()` | Create or retrieve the opaque share ID used by modern public URLs. |
 | `file.public_share_link(download=False)` | Create a public stream/download URL using the opaque share ID. |
+| `file.public_page_link()` | Create a permanent CLOUD browser share URL at the CDN /s/{share_id} route. |
 | `file.public_metadata()` | Read the minimal public metadata exposed for the opaque share ID. |
 | `file.private_stream_link()` | Return a session-bound streaming URL and server-reported expiry. |
 | `file.private_download_link()` | Return a session-bound attachment URL and server-reported expiry. |

@@ -154,7 +154,7 @@ class File:
             raise StoreLimitlessResponseError("StoreLimitless server returned an invalid public link response") from error
 
         route: str = "download" if download else "stream"
-        return f"{StoreLimitless.API_URL}/public/{route}/{token}"
+        return f"{StoreLimitless.public_link_origin()}/public/{route}/{token}"
 
     def public_share_id(self) -> str:
         """Create or retrieve the opaque share ID used by modern public URLs."""
@@ -179,7 +179,14 @@ class File:
         """
         share_id = self.public_share_id()
         route = "download" if download else "stream"
-        return f"{StoreLimitless.API_URL}/public/{route}/{share_id}"
+        return f"{StoreLimitless.public_link_origin()}/public/{route}/{share_id}"
+
+    def public_page_link(self) -> str:
+        """Return the permanent browser share URL for a CLOUD file."""
+        origin = StoreLimitless.public_link_origin()
+        if origin != StoreLimitless.CLOUD_GATEWAY:
+            raise ValueError("Browser share links require CLOUD mode; use public_share_link() for a local server.")
+        return f"{origin}/s/{self.public_share_id()}"
 
     def public_metadata(self) -> dict[str, Any]:
         """Fetch the minimal metadata exposed by the public share endpoint.

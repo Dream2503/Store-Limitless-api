@@ -30,8 +30,16 @@ class StoreLimitless:
     Call :meth:`initialize` to configure the API URL and optionally launch the bundled local server, then use :meth:`register` and :meth:`login`.
     """
 
-    API_URL: str = "https://cdn-storelimitless.vercel.app"
+    API_URL: str = "https://cdn.storelimitless.workers.dev"
     _process: Popen[str] | None = None
+    CLOUD_GATEWAY = "https://cdn.storelimitless.workers.dev"
+
+    @classmethod
+    def public_link_origin(cls) -> str:
+        """Use the permanent gateway for share URLs, not private session links."""
+        from urllib.parse import urlsplit
+        host = urlsplit(cls.API_URL).hostname or ""
+        return cls.CLOUD_GATEWAY if host.endswith(".trycloudflare.com") or cls.API_URL == cls.CLOUD_GATEWAY else cls.API_URL
 
     def __new__(cls, *args: Any, **kwargs: Any) -> StoreLimitless:
         """Prevent constructing an instance of this class-level client."""
@@ -70,7 +78,7 @@ class StoreLimitless:
         """Return true only when the configured server advertises readiness."""
 
         try:
-            response: Response = get(f"{cls.API_URL}/public/ready", timeout=3)
+            response: Response = get(f"{cls.API_URL}/public/ready", timeout=3, allow_redirects=False)
             if not response.ok:
                 return False
             payload: Any = response.json()
@@ -83,9 +91,9 @@ class StoreLimitless:
     def _discover_cloudflare_upstream(cls, registry_url: str) -> str | None:
         """Resolve the currently registered Cloudflare Quick Tunnel URL.
 
-        The Vercel endpoint is used only as a small control-plane lookup. File
+        The Worker endpoint is used only as a small control-plane lookup. File
         contents and subsequent API requests can then go directly to the
-        backend tunnel, avoiding the Vercel Function proxy for those requests.
+        backend tunnel, avoiding the Worker gateway for those requests.
         """
         from urllib.parse import urlsplit
 
@@ -98,6 +106,7 @@ class StoreLimitless:
                     "Pragma": "no-cache",
                 },
                 timeout=10,
+                allow_redirects=False,
             )
             if not response.ok:
                 return None
@@ -178,16 +187,16 @@ class StoreLimitless:
             cls,
             *,
             server_path: str | Path | None = None,
-            server_ip: str = "https://cdn-storelimitless.vercel.app",
+            server_ip: str = "https://cdn.storelimitless.workers.dev",
             fallback_to_local: bool = True,
     ) -> None:
         """Discover the active Cloudflare tunnel, then reuse or launch a server.
 
-        When ``server_ip`` is the stable StoreLimitless Vercel registry URL,
+        When ``server_ip`` is the stable StoreLimitless Cloudflare registry URL,
         the SDK queries ``/api/current-upstream``, verifies the returned
         Cloudflare Quick Tunnel with ``/public/ready``, and sends subsequent
-        API requests directly to that tunnel. The stable proxy remains a
-        fallback if discovery or direct tunnel readiness fails.
+        API requests directly to that tunnel. If discovery or readiness fails,
+        fall back to the local server only when enabled.
 
         If the hosted endpoint is unavailable and ``fallback_to_local`` is
         enabled, the SDK checks ``http://127.0.0.1:8000`` and launches the
@@ -198,10 +207,12 @@ class StoreLimitless:
         from urllib.parse import urlsplit
 
         requested_url = server_ip.rstrip("/")
+        if requested_url == "https://cdn-storelimitless.vercel.app":
+            requested_url = cls.CLOUD_GATEWAY
         requested_parts = urlsplit(requested_url)
         is_stable_registry = (
             requested_parts.scheme.lower() == "https"
-            and (requested_parts.hostname or "").lower() == "cdn-storelimitless.vercel.app"
+            and (requested_parts.hostname or "").lower() == "cdn.storelimitless.workers.dev"
             and requested_parts.path in {"", "/"}
             and not requested_parts.query
             and not requested_parts.fragment
@@ -216,13 +227,12 @@ class StoreLimitless:
                 if cls._is_server_running():
                     return
 
-            # Keep the stable proxy as a fallback when the tunnel is offline
-            # or the discovery registry has not yet been updated.
+            # The gateway is discovery-only for authenticated operations.
             cls.API_URL = requested_url
         else:
             cls.API_URL = requested_url
 
-        if cls._is_server_running():
+        if not is_stable_registry and cls._is_server_running():
             return
 
         host = (urlsplit(requested_url).hostname or "").lower()

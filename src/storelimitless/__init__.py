@@ -149,7 +149,7 @@ A ``User`` represents the authenticated account.
 * ``user.search(query, trash=False)`` searches file and directory metadata across the account. Pass ``trash=True`` to search trashed items.
 * ``user.move(items, destination)`` sends a batch of :class:`File` and/or :class:`Directory` objects to an existing destination directory. Inspect the
   returned per-item results; not every item is guaranteed to move.
-* ``user.connect_ftp(host, port=2121, ...)`` opens the app's separate FTP virtual filesystem using the same account credentials. The host is the actual server address, not the Vercel HTTP proxy.
+* ``user.connect_ftp(host, port=2121, ...)`` opens the app's separate FTP virtual filesystem using the same account credentials. The host is the actual server address, not the Cloudflare HTTP gateway.
 
 Directory and remote paths
 --------------------------
@@ -205,7 +205,7 @@ Example directory navigation and creation:
 FTPClient
 ---------
 
-`User.connect_ftp(host, port=2121)` opens the application's separate FTP service. Its virtual `/` maps to the StoreLimitless `/home` directory. `FTPClient` supports listing, navigation, folder creation, rename/move, trash operations, file size and modification time, streaming download, and upload. FTP is not served by the Vercel HTTP proxy: connect to the address of the machine running StoreLimitless. The app's default FTP listener is plain FTP on port 2121; username, password, and file contents are not encrypted unless the server is separately configured for TLS. Do not expose plain FTP to untrusted networks.
+`User.connect_ftp(host, port=2121)` opens the application's separate FTP service. Its virtual `/` maps to the StoreLimitless `/home` directory. `FTPClient` supports listing, navigation, folder creation, rename/move, trash operations, file size and modification time, streaming download, and upload. FTP is not served by the Cloudflare HTTP gateway: connect to the address of the machine running StoreLimitless. The app's default FTP listener is plain FTP on port 2121; username, password, and file contents are not encrypted unless the server is separately configured for TLS. Do not expose plain FTP to untrusted networks.
 
 DirectoryResult
 ---------------
