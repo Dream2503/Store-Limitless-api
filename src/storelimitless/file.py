@@ -186,7 +186,7 @@ class File:
         origin = StoreLimitless.public_link_origin()
         if origin != StoreLimitless.CLOUD_GATEWAY:
             raise ValueError("Browser share links require CLOUD mode; use public_share_link() for a local server.")
-        return f"{origin}/s/{self.public_share_id()}"
+        return f"{StoreLimitless.CLOUD_FRONTEND}/s/{self.public_share_id()}"
 
     def public_metadata(self) -> dict[str, Any]:
         """Fetch the minimal metadata exposed by the public share endpoint.

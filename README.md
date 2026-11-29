@@ -281,7 +281,7 @@ A `File` object represents a stored remote file and exposes metadata including `
 | `file.public_link(download=False)` | Create a legacy signed public stream/download URL. |
 | `file.public_share_id()` | Create or retrieve the opaque share ID used by modern public URLs. |
 | `file.public_share_link(download=False)` | Create a public stream/download URL using the opaque share ID. |
-| `file.public_page_link()` | Create a permanent CLOUD browser share URL at the CDN /s/{share_id} route. |
+| `file.public_page_link()` | Create a permanent CLOUD browser share URL at https://storelimitless.vercel.app/s/{share_id}. |
 | `file.public_metadata()` | Read the minimal public metadata exposed for the opaque share ID. |
 | `file.private_stream_link()` | Return a session-bound streaming URL and server-reported expiry. |
 | `file.private_download_link()` | Return a session-bound attachment URL and server-reported expiry. |

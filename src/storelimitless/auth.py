@@ -33,10 +33,11 @@ class StoreLimitless:
     API_URL: str = "https://cdn.storelimitless.workers.dev"
     _process: Popen[str] | None = None
     CLOUD_GATEWAY = "https://cdn.storelimitless.workers.dev"
+    CLOUD_FRONTEND = "https://storelimitless.vercel.app"
 
     @classmethod
     def public_link_origin(cls) -> str:
-        """Use the permanent gateway for share URLs, not private session links."""
+        """Use the permanent gateway for raw public stream/download URLs, not private session links."""
         from urllib.parse import urlsplit
         host = urlsplit(cls.API_URL).hostname or ""
         return cls.CLOUD_GATEWAY if host.endswith(".trycloudflare.com") or cls.API_URL == cls.CLOUD_GATEWAY else cls.API_URL
