@@ -102,6 +102,7 @@ class StoreLimitless:
                 f"{registry_url.rstrip('/')}/api/current-upstream",
                 headers={
                     "Accept": "application/json",
+                    "User-Agent": "StoreLimitless-Python-SDK/1.0",
                     "Cache-Control": "no-cache",
                     "Pragma": "no-cache",
                 },
