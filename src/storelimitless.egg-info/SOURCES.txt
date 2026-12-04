@@ -2,6 +2,7 @@ LICENSE
 README.md
 pyproject.toml
 src/storelimitless/__init__.py
+src/storelimitless/assets.py
 src/storelimitless/auth.py
 src/storelimitless/directory.py
 src/storelimitless/exception.py
