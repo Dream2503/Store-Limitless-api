@@ -119,9 +119,7 @@ StoreLimitless.initialize(server_ip="http://127.0.0.1:9000")
 # StoreLimitless.initialize(server_ip="https://storage.example.com")
 ```
 
-The configured server must already respond to the readiness check if you intend to use a remote service without
-launching a local bundled executable. If the server is unavailable, initialization may attempt the bundled-server
-startup process.
+The configured server must already respond to the readiness check if you intend to use a remote service without launching a local server. If the server is unavailable and local fallback is enabled, initialization downloads the matching platform executable from the official GitHub release on first use, verifies it, caches it in the user's OS cache directory, and starts it. The executable is not downloaded again unless the cached copy is missing or fails checksum verification.
 
 ### Specify a server executable
 
