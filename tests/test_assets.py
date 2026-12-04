@@ -34,10 +34,10 @@ class AssetDownloadTests(unittest.TestCase):
         payload = b"verified server executable"
         expected = hashlib.sha256(payload).hexdigest()
         response = MagicMock()
-        response.__enter__ = Mock(return_value=response)
-        response.__exit__ = Mock(return_value=False)
-        response.raise_for_status = Mock()
-        response.iter_content = Mock(return_value=[payload])
+        response.__enter__ = MagicMock(return_value=response)
+        response.__exit__ = MagicMock(return_value=False)
+        response.raise_for_status = MagicMock()
+        response.iter_content = MagicMock(return_value=[payload])
 
         with tempfile.TemporaryDirectory() as directory:
             cache = Path(directory)
@@ -53,11 +53,11 @@ class AssetDownloadTests(unittest.TestCase):
             self.assertFalse(list(cache.glob("*.part")))
 
     def test_checksum_mismatch_does_not_install_executable(self) -> None:
-        response = Mock()
-        response.__enter__ = Mock(return_value=response)
-        response.__exit__ = Mock(return_value=False)
-        response.raise_for_status = Mock()
-        response.iter_content = Mock(return_value=[b"tampered payload"])
+        response = MagicMock()
+        response.__enter__ = MagicMock(return_value=response)
+        response.__exit__ = MagicMock(return_value=False)
+        response.raise_for_status = MagicMock()
+        response.iter_content = MagicMock(return_value=[b"tampered payload"])
 
         with tempfile.TemporaryDirectory() as directory:
             cache = Path(directory)
