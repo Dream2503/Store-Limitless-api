@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: storelimitless
-Version: 0.1.1
+Version: 0.1.2
 Summary: Python SDK for StoreLimitless
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
