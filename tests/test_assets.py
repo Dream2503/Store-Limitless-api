@@ -4,7 +4,7 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import MagicMock, patch
 
 from storelimitless import assets
 
@@ -33,7 +33,7 @@ class AssetDownloadTests(unittest.TestCase):
     def test_missing_executable_is_downloaded_and_verified(self) -> None:
         payload = b"verified server executable"
         expected = hashlib.sha256(payload).hexdigest()
-        response = Mock()
+        response = MagicMock()
         response.__enter__ = Mock(return_value=response)
         response.__exit__ = Mock(return_value=False)
         response.raise_for_status = Mock()
