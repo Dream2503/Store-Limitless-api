@@ -26,7 +26,7 @@ RELEASE_TAG = "beta"
 _ASSETS: dict[str, tuple[str, str]] = {
     "Linux": (
         "StoreLimitlessServer_0.1.0",
-        "3372269f3c3e3d32cefbb1f3b3c3e3d11cbda2f6bf543e828d7b4739cf23227",
+        "3372269f3c3e3d32cefbb1f3b0cb43ed11cbda2f6bf543e828d7b4739cf23227",
     ),
     "Windows": (
         "StoreLimitlessServer_0.1.0.exe",
