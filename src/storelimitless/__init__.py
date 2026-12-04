@@ -73,8 +73,7 @@ particular endpoint.
     # A server reachable over a network (use HTTPS for untrusted networks):
     # StoreLimitless.initialize(server_ip="https://storage.example.com")
 
-The SDK first checks whether the configured server is responding. If it is, the SDK uses that server and does not need to launch a bundled executable.
-If no server is responding, it attempts to start the platform-specific bundled server. You can pass ``server_path`` to use an explicit executable:
+The SDK first checks whether the configured server is responding. If it is, no local executable is needed. If no server is responding and local fallback is enabled, the SDK downloads the matching Linux or Windows server executable from the official GitHub release on first use, verifies its SHA-256 checksum, and caches it outside the Python installation. You can pass ``server_path`` to use an explicit executable instead:
 
 .. code-block:: python
     StoreLimitless.initialize(server_path="/absolute/path/to/StoreLimitlessServer", server_ip="http://127.0.0.1:8000")
