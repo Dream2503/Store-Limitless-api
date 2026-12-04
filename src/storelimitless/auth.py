@@ -18,6 +18,7 @@ from requests import (
     request as requests_request,
 )
 
+from .assets import get_server_executable
 from .exception import StoreLimitlessConnectionError, StoreLimitlessError, StoreLimitlessHTTPError, StoreLimitlessResponseError
 
 if TYPE_CHECKING:
@@ -249,15 +250,9 @@ class StoreLimitless:
                 return
 
         if server_path is None:
-            match system():
-                case "Linux":
-                    server_path = Path(__file__).parent / "bin" / "linux" / "StoreLimitlessServer_0.1.0"
-
-                case "Windows":
-                    server_path = Path(__file__).parent / "bin" / "windows" / "StoreLimitlessServer_0.1.0.exe"
-
-                case operating_system:
-                    raise RuntimeError(f"Bundled StoreLimitless server is not available for {operating_system}")
+            # Large server binaries are fetched on first use and cached outside
+            # site-packages. Explicit server_path always takes precedence.
+            server_path = get_server_executable()
 
         executable: Path = Path(cast(Path, server_path)).expanduser()
 

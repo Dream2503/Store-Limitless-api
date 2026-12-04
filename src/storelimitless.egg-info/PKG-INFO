@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: storelimitless
-Version: 0.1.1
+Version: 0.1.2
 Summary: Python SDK for StoreLimitless
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
@@ -15,9 +15,7 @@ Dynamic: license-file
 object-oriented interface for account registration and login, directory navigation, file uploads and URL imports,
 downloads, media streaming, search, moving, and trash management.
 
-The SDK communicates with a StoreLimitless server. It is not a standalone cloud storage service: you need a compatible
-server and a configured storage backend. The package includes server executables for supported Linux and Windows
-environments, which the SDK can launch when the configured local server is not already responding.
+The SDK communicates with a StoreLimitless server. It is not a standalone cloud storage service: you need a compatible server and a configured storage backend. Large Linux and Windows server executables are downloaded from the official GitHub release only when local fallback is needed, verified with SHA-256, and cached outside site-packages.
 
 ## Features
 

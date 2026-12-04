@@ -2,6 +2,7 @@ LICENSE
 README.md
 pyproject.toml
 src/storelimitless/__init__.py
+src/storelimitless/assets.py
 src/storelimitless/auth.py
 src/storelimitless/directory.py
 src/storelimitless/exception.py
@@ -15,5 +16,3 @@ src/storelimitless.egg-info/SOURCES.txt
 src/storelimitless.egg-info/dependency_links.txt
 src/storelimitless.egg-info/requires.txt
 src/storelimitless.egg-info/top_level.txt
-src/storelimitless/bin/linux/StoreLimitlessServer_0.1.0
-src/storelimitless/bin/windows/StoreLimitlessServer_0.1.0.exe
