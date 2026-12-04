@@ -19,8 +19,3 @@ include-package-data = true
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[tool.setuptools.package-data]
-storelimitless = [
-    "bin/linux/*",
-    "bin/windows/*",
-]
