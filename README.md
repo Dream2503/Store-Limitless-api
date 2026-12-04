@@ -5,8 +5,7 @@ object-oriented interface for account registration and login, directory navigati
 downloads, media streaming, search, moving, and trash management.
 
 The SDK communicates with a StoreLimitless server. It is not a standalone cloud storage service: you need a compatible
-server and a configured storage backend. The package includes server executables for supported Linux and Windows
-environments, which the SDK can launch when the configured local server is not already responding.
+server and a configured storage backend. The SDK does not include the large server executables in its pip package. When a local server is needed, it downloads the matching Linux or Windows executable from the official StoreLimitless GitHub release, verifies its SHA-256 checksum, and caches it outside the Python installation. Later launches reuse the cached executable.
 
 ## Features
 
