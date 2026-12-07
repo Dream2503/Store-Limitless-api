@@ -1,9 +1,10 @@
 """Object-oriented wrappers for StoreLimitless upload tasks, jobs, and torrent previews.
 
-The application persists upload work in Redis so task state can be inspected and
-managed across devices. These wrappers keep the SDK's class-based style while
-preserving the server as the source of truth: each object is a snapshot, and
-callers explicitly refresh it when they need current progress.
+The backend keeps temporary upload work in process-local Python memory. These
+wrappers keep the SDK's class-based style while preserving the running server
+process as the source of truth: each object is a snapshot, and callers explicitly
+refresh it when they need current progress. Jobs and batches are discarded when
+the backend process restarts.
 """
 
 from __future__ import annotations
@@ -19,12 +20,12 @@ if TYPE_CHECKING:
 
 
 class UploadTask:
-    """Represent a durable upload-tray task, also known as an upload batch.
+    """Represent a temporary upload-tray task, also known as an upload batch.
 
     A task groups the user-visible work shown in the StoreLimitless Task tray.
     Its items commonly describe local files or a single remote import such as
     an HTTP URL, YouTube link, or magnet torrent. The
-    actual transfer and Redis-backed state are managed by the server.
+    actual transfer and process-local task state are managed by the server.
 
     Args:
         user: Authenticated account that owns this task.
