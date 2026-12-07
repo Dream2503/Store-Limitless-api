@@ -549,7 +549,7 @@ Torrent preview returns file metadata only. It does not start a download. The or
 
 ## Task-tray jobs and batches
 
-The task tray is backed by server-side state, so it can include work started on another signed-in device. `user.upload_tasks` lists task batches; `user.upload_jobs` lists child upload/import jobs. Instances are snapshots, and do not poll in the background.
+The task tray is backed by process-local Python memory on the running backend instance, so it can include work started on another signed-in device connected to that same instance. Task and job state is temporary and is discarded when the backend process restarts; it is not durable history. `user.upload_tasks` lists task batches; `user.upload_jobs` lists child upload/import jobs. Instances are snapshots, and do not poll in the background.
 
 ```python
 from storelimitless import UploadTask, UploadJob, User
