@@ -263,12 +263,13 @@ class User:
 
     @property
     def upload_tasks(self) -> list[UploadTask]:
-        """List shared Task-tray batches and saved task history for this account.
+        """List Task-tray batches currently held by the running backend process.
 
-        Every access fetches a fresh list. Since records are Redis-backed, it
-        may include work initiated from other signed-in devices. Each UploadTask
-        snapshot supports refresh, update, cancel and dismiss; it does not poll
-        in the background.
+        Every access fetches a fresh list. It may include work initiated from
+        other signed-in devices connected to the same backend instance. These
+        records are temporary and are discarded when that process restarts.
+        Each UploadTask snapshot supports refresh, update, cancel and dismiss;
+        it does not poll in the background.
         """
         response = StoreLimitless.request(self, "GET", "/auth/upload-batches")
         try:
